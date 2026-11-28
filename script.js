@@ -12,9 +12,14 @@ const write = (key, value) => {
 };
 
 // English lives in the HTML (SEO + no-JS fallback); capture it as the "en" dictionary.
-const en = { title: document.title, description: metaDescription.content };
+const isWork = root.dataset.page === "work";
+const titleKey = isWork ? "workTitle" : "title";
+const descKey = isWork ? "workDescription" : "description";
+const en = { [titleKey]: document.title, [descKey]: metaDescription.content };
 const nodes = document.querySelectorAll("[data-i18n]");
 nodes.forEach((el) => { en[el.dataset.i18n] ??= el.textContent; });
+const ariaNodes = document.querySelectorAll("[data-i18n-aria]");
+ariaNodes.forEach((el) => { en[el.dataset.i18nAria] ??= el.ariaLabel; });
 Object.assign(en, {
   toLight: "Switch to light theme",
   toDark: "Switch to dark theme",
@@ -24,6 +29,46 @@ Object.assign(en, {
 const ptBR = {
   title: "Otávio Augusto — Desenvolvedor Front-End",
   description: "Portfólio de Otávio Augusto, desenvolvedor front-end e aspirante a designer. Trabalhos open-source selecionados.",
+  workTitle: "Todos os projetos — Otávio Augusto",
+  workDescription: "Um olhar mais de perto em cada projeto de Otávio Augusto: o que é, com o que foi feito e onde encontrar.",
+  back: "← Voltar para o início",
+  wEyebrow: "Trabalhos",
+  wTitle: "Todos os projetos",
+  wLead: "Um olhar mais de perto em cada projeto: o que é, com o que foi feito e onde encontrar.",
+  k1: "Framework CSS",
+  k2: "Pacote npm",
+  k3: "Ferramenta CLI",
+  k4: "Biblioteca de componentes",
+  k5: "App web",
+  k6: "Site institucional",
+  built: "Feito com",
+  hl: "Destaques",
+  y1: "Classes utilitárias no estilo Tailwind",
+  y2: "Semântica e acessibilidade no estilo Pico",
+  y3: "Guiado por variáveis CSS",
+  r1: "Helpers de Intersection Observer",
+  r2: "Helpers de Mutation Observer",
+  r3: "Lazy loading para conteúdo dinâmico",
+  r4: "Publicado no npm",
+  c1: "CLI interativa",
+  c2: "Cria boilerplates front-end limpos",
+  c3: "Arquitetura Sass 7-em-1",
+  e1: "Componentes simples e sem estilo",
+  e2: "Construídos com o padrão de composição",
+  w1: "Componentes shadcn/ui e estilo com Tailwind",
+  w2: "Formulários com react-hook-form e zod",
+  w3: "Estado com zustand",
+  n1: "Layout responsivo",
+  n2: "Apenas HTML e Sass",
+  n3: "Sem JavaScript",
+  ariaProfiles: "Perfis",
+  ariaProjects: "Projetos",
+  ariaDetails: "Detalhes dos projetos",
+  more: "Mais trabalhos",
+  d7: "Um jogo de adivinhar palavras em português inspirado no Termo, com modos de vários tabuleiros e temas claro, escuro e de alto contraste.",
+  d8: "Um rastreador de animes feito com Next.js.",
+  d9: "Experimentos com Web Components nativos.",
+  all: "Ver todos os repositórios no GitHub ↗︎",
   eyebrow: "Olá, eu sou",
   lead: "Desenvolvedor front-end e designer iniciante. Construo interfaces limpas e acessíveis e as pequenas ferramentas ao redor delas.",
   cta: "Ver meus trabalhos",
@@ -65,9 +110,10 @@ function renderTheme() {
 function renderLang() {
   const t = dictionaries[lang];
   root.lang = lang;
-  document.title = t.title;
-  metaDescription.content = t.description;
+  document.title = t[titleKey];
+  metaDescription.content = t[descKey];
   nodes.forEach((el) => { el.textContent = t[el.dataset.i18n]; });
+  ariaNodes.forEach((el) => { el.ariaLabel = t[el.dataset.i18nAria]; });
   langButton.textContent = langBadge[lang];
   langButton.lang = otherLang[lang];
   langButton.setAttribute("aria-label", t.toLang);
