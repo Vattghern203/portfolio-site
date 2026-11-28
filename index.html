@@ -21,11 +21,23 @@
       document.documentElement.dataset.theme = theme;
     })();
   </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap">
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
 </head>
 <body>
-  <main>
+  <div class="pf">
+    <div class="blob blob-a" aria-hidden="true"></div>
+    <div class="blob blob-b" aria-hidden="true"></div>
+    <div class="blob blob-c" aria-hidden="true"></div>
+    <div class="blob blob-d" aria-hidden="true"></div>
+    <div class="grid-layer" aria-hidden="true"></div>
+    <div class="glow-grid" aria-hidden="true"></div>
+    <div class="glow-spot" aria-hidden="true"></div>
+
+  <div class="wrap">
     <div class="toolbar">
       <button type="button" class="tool" id="lang-toggle"></button>
       <button type="button" class="tool" id="theme-toggle">
@@ -42,66 +54,68 @@
       <p class="lead" data-i18n="lead">Front-end developer and a newbie designer. I build clean, accessible interfaces and the small tools around them.</p>
       <nav class="links" aria-label="Profiles">
         <a class="btn" href="https://github.com/Vattghern203" rel="noopener">GitHub</a>
+        <a class="btn ghost" href="https://www.linkedin.com/in/otaviobarbieri/" rel="noopener">LinkedIn</a>
         <a class="btn ghost" href="#work" data-i18n="cta">See my work</a>
       </nav>
     </header>
 
+  <main>
     <section id="work" aria-labelledby="work-title">
       <h2 id="work-title" data-i18n="work">Selected work</h2>
-      <ul class="grid">
+      <ul class="cards">
         <li class="card">
           <h3>yonaka</h3>
-          <p data-i18n="d1">A CSS framework blending TailwindCSS utility classes with PicoCSS semantics and accessibility, driven by CSS variables.</p>
+          <p class="desc" data-i18n="d1">A CSS framework blending TailwindCSS utility classes with PicoCSS semantics and accessibility, driven by CSS variables.</p>
           <p class="tags">SCSS</p>
-          <p class="actions">
-            <a href="https://vattghern203.github.io/yonaka/" rel="noopener"><span data-i18n="demo">Live demo</span><span class="sr"> <span data-i18n="of">of</span> yonaka</span> ↗</a>
+          <div class="actions">
+            <a href="https://vattghern203.github.io/yonaka/" rel="noopener"><span data-i18n="demo">Live demo</span><span class="sr"> <span data-i18n="of">of</span> yonaka</span> ↗︎</a>
             <a href="https://github.com/Vattghern203/yonaka" rel="noopener"><span data-i18n="code">Code</span><span class="sr"> <span data-i18n="for">for</span> yonaka</span></a>
-          </p>
+          </div>
         </li>
         <li class="card">
           <h3>rokugan</h3>
-          <p data-i18n="d2">Intersection and Mutation Observer helpers for dynamic content and lazy loading. Published on npm.</p>
+          <p class="desc" data-i18n="d2">Intersection and Mutation Observer helpers for dynamic content and lazy loading. Published on npm.</p>
           <p class="tags">TypeScript · npm</p>
-          <p class="actions">
-            <a href="https://www.npmjs.com/package/rokugan" rel="noopener">npm<span class="sr"> <span data-i18n="pkg">package</span> rokugan</span> ↗</a>
+          <div class="actions">
+            <a href="https://www.npmjs.com/package/rokugan" rel="noopener">npm<span class="sr"> <span data-i18n="pkg">package</span> rokugan</span> ↗︎</a>
             <a href="https://github.com/Vattghern203/rokugan" rel="noopener"><span data-i18n="code">Code</span><span class="sr"> <span data-i18n="for">for</span> rokugan</span></a>
-          </p>
+          </div>
         </li>
         <li class="card">
           <h3>create-susanoo-ui</h3>
-          <p data-i18n="d3">Interactive CLI that scaffolds clean front-end boilerplates, including a 7-in-1 Sass architecture.</p>
+          <p class="desc" data-i18n="d3">Interactive CLI that scaffolds clean front-end boilerplates, including a 7-in-1 Sass architecture.</p>
           <p class="tags">JavaScript · CLI</p>
-          <p class="actions">
-            <a href="https://www.npmjs.com/package/create-susanoo-ui" rel="noopener">npm<span class="sr"> <span data-i18n="pkg">package</span> create-susanoo-ui</span> ↗</a>
+          <div class="actions">
+            <a href="https://www.npmjs.com/package/create-susanoo-ui" rel="noopener">npm<span class="sr"> <span data-i18n="pkg">package</span> create-susanoo-ui</span> ↗︎</a>
             <a href="https://github.com/Vattghern203/create-susanoo-ui" rel="noopener"><span data-i18n="code">Code</span><span class="sr"> <span data-i18n="for">for</span> create-susanoo-ui</span></a>
-          </p>
+          </div>
         </li>
         <li class="card">
           <h3>edo-tensei</h3>
-          <p data-i18n="d4">A library of simple, unstyled React components built with the composition pattern.</p>
+          <p class="desc" data-i18n="d4">A library of simple, unstyled React components built with the composition pattern.</p>
           <p class="tags">React · TypeScript</p>
-          <p class="actions">
-            <a href="https://edo-tensei.vercel.app" rel="noopener"><span data-i18n="demo">Live demo</span><span class="sr"> <span data-i18n="of">of</span> edo-tensei</span> ↗</a>
+          <div class="actions">
+            <a href="https://edo-tensei.vercel.app" rel="noopener"><span data-i18n="demo">Live demo</span><span class="sr"> <span data-i18n="of">of</span> edo-tensei</span> ↗︎</a>
             <a href="https://github.com/Vattghern203/edo-tensei" rel="noopener"><span data-i18n="code">Code</span><span class="sr"> <span data-i18n="for">for</span> edo-tensei</span></a>
-          </p>
+          </div>
         </li>
         <li class="card">
           <h3>deepcoffee-web</h3>
-          <p data-i18n="d5">A React web app using shadcn/ui, Tailwind, react-hook-form, zod and zustand.</p>
+          <p class="desc" data-i18n="d5">A React web app using shadcn/ui, Tailwind, react-hook-form, zod and zustand.</p>
           <p class="tags">React · TypeScript · Vite</p>
-          <p class="actions">
-            <a href="https://deepcoffee-web.vercel.app" rel="noopener"><span data-i18n="demo">Live demo</span><span class="sr"> <span data-i18n="of">of</span> deepcoffee-web</span> ↗</a>
+          <div class="actions">
+            <a href="https://deepcoffee-web.vercel.app" rel="noopener"><span data-i18n="demo">Live demo</span><span class="sr"> <span data-i18n="of">of</span> deepcoffee-web</span> ↗︎</a>
             <a href="https://github.com/Vattghern203/deepcoffee-web" rel="noopener"><span data-i18n="code">Code</span><span class="sr"> <span data-i18n="for">for</span> deepcoffee-web</span></a>
-          </p>
+          </div>
         </li>
         <li class="card">
           <h3>Nature project</h3>
-          <p data-i18n="d6">A responsive marketing site built with HTML and Sass only, no JavaScript.</p>
+          <p class="desc" data-i18n="d6">A responsive marketing site built with HTML and Sass only, no JavaScript.</p>
           <p class="tags">HTML · SASS</p>
-          <p class="actions">
-            <a href="https://advanced-css-nature-project.vercel.app" rel="noopener"><span data-i18n="demo">Live demo</span><span class="sr"> <span data-i18n="of">of</span> Nature project</span> ↗</a>
+          <div class="actions">
+            <a href="https://advanced-css-nature-project.vercel.app" rel="noopener"><span data-i18n="demo">Live demo</span><span class="sr"> <span data-i18n="of">of</span> Nature project</span> ↗︎</a>
             <a href="https://github.com/Vattghern203/advanced-css_nature-project" rel="noopener"><span data-i18n="code">Code</span><span class="sr"> <span data-i18n="for">for</span> Nature project</span></a>
-          </p>
+          </div>
         </li>
       </ul>
     </section>
@@ -110,5 +124,7 @@
   <footer>
     <p>© 2026 Otávio Augusto · <a href="https://github.com/Vattghern203" rel="noopener">github.com/Vattghern203</a></p>
   </footer>
+  </div>
+  </div>
 </body>
 </html>

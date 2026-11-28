@@ -93,3 +93,14 @@ matchMedia("(prefers-color-scheme: light)").addEventListener("change", (e) => {
 });
 
 renderLang();
+
+const page = document.querySelector(".pf");
+page.addEventListener("pointermove", (e) => {
+  const r = page.getBoundingClientRect();
+  page.style.setProperty("--mx", `${e.clientX - r.left}px`);
+  page.style.setProperty("--my", `${e.clientY - r.top}px`);
+});
+page.addEventListener("pointerleave", () => {
+  page.style.setProperty("--mx", "-999px");
+  page.style.setProperty("--my", "-999px");
+});
