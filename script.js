@@ -12,9 +12,9 @@ const write = (key, value) => {
 };
 
 // English lives in the HTML (SEO + no-JS fallback); capture it as the "en" dictionary.
-const isWork = root.dataset.page === "work";
-const titleKey = isWork ? "workTitle" : "title";
-const descKey = isWork ? "workDescription" : "description";
+const pageName = root.dataset.page;
+const titleKey = pageName ? `${pageName}Title` : "title";
+const descKey = pageName ? `${pageName}Description` : "description";
 const en = { [titleKey]: document.title, [descKey]: metaDescription.content };
 const nodes = document.querySelectorAll("[data-i18n]");
 nodes.forEach((el) => { en[el.dataset.i18n] ??= el.textContent; });
@@ -27,8 +27,33 @@ Object.assign(en, {
 });
 
 const ptBR = {
-  title: "Otávio Augusto — Desenvolvedor Front-End",
-  description: "Portfólio de Otávio Augusto, desenvolvedor front-end e aspirante a designer. Trabalhos open-source selecionados.",
+  title: "Otávio Augusto — Desenvolvedor Full Stack",
+  description: "Portfólio de Otávio Augusto, desenvolvedor full stack (React e TypeScript) que cria produtos web acessíveis e de alta performance desde 2021.",
+  aboutTitle: "Sobre — Otávio Augusto",
+  aboutDescription: "Desenvolvedor full stack de Muzambinho, Brasil. Criando para a web desde 2021 com React e TypeScript: arquitetura de componentes, acessibilidade e performance.",
+  ctaAbout: "Sobre mim",
+  aStory: "Minha história",
+  s1: "Crio para a web desde 2021. Comecei como freelancer, cresci passando por TI, automação e sistemas acadêmicos e cheguei a times de produto. Hoje sou Full Stack Engineer na HVAR, atuando no HVAR Connect, a plataforma interna da empresa.",
+  s2: "Me importo com componentes que duram: padrões de composição, design atômico e TypeScript mantêm interfaces grandes sustentáveis, enquanto acessibilidade, SEO e performance as mantêm utilizáveis. Gosto de transformar processos manuais em software, de um leitor de currículos com IA a demonstrativos de pagamento automatizados.",
+  aGlance: "Em resumo",
+  gRole: "Cargo",
+  gRoleV: "Full Stack Engineer na HVAR",
+  gFocus: "Foco",
+  gFocusV: "React e TypeScript, arquitetura de componentes, performance",
+  gBase: "Mora em",
+  gBaseV: "Muzambinho, MG, Brasil",
+  gLang: "Idiomas",
+  gLangV: "Português (nativo), inglês e espanhol (profissional)",
+  aDo: "O que eu faço",
+  do1h: "Front-end e arquitetura de componentes",
+  do1: "Interfaces acessíveis e responsivas com React, TypeScript, Sass e Tailwind, estruturadas com padrões de composição e design atômico.",
+  do2h: "Full stack e recursos com IA",
+  do2: "Funcionalidades de ponta a ponta, incluindo áreas com controle de acesso, automação de documentos e extração de dados de currículos com IA.",
+  do3h: "Pequenas ferramentas",
+  do3: "Um framework CSS, um pacote npm, uma CLI e uma biblioteca de componentes, feitos para facilitar o trabalho em torno das interfaces.",
+  aTools: "Ferramentas que uso",
+  aTalk: "Vamos conversar",
+  talk: "Aberto a novas conexões e colaborações: para trabalho, um projeto ou só para dizer oi.",
   workTitle: "Todos os projetos — Otávio Augusto",
   workDescription: "Um olhar mais de perto em cada projeto de Otávio Augusto: o que é, com o que foi feito e onde encontrar.",
   back: "← Voltar para o início",
@@ -70,7 +95,7 @@ const ptBR = {
   d9: "Experimentos com Web Components nativos.",
   all: "Ver todos os repositórios no GitHub ↗︎",
   eyebrow: "Olá, eu sou",
-  lead: "Desenvolvedor front-end e designer iniciante. Construo interfaces limpas e acessíveis e as pequenas ferramentas ao redor delas.",
+  lead: "Desenvolvedor full stack com React e TypeScript. Construo interfaces acessíveis e de alta performance, além do back-end e das ferramentas por trás delas.",
   cta: "Ver meus trabalhos",
   work: "Trabalhos selecionados",
   d1: "Um framework CSS que une as classes utilitárias do TailwindCSS com a semântica e a acessibilidade do PicoCSS, guiado por variáveis CSS.",
